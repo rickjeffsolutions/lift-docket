@@ -1,0 +1,118 @@
+# lift-docket .gitignore
+# last updated: sometime in feb, idk, ask Renata
+# TODO: audit this whole thing before the v1.2 release (JIRA-3341)
+
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# virtual envs — please stop committing these, Olivier
+venv/
+.venv/
+env/
+.env/
+virtualenv/
+.virtualenv/
+
+# env files (LET'S BE SERIOUS about this one)
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+secrets.yaml
+secrets.yml
+config/local_settings.py
+# если нашёл ключ в репо — это был не я
+
+# node (why do we even have node stuff in here now, CR-2291)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+
+# build artifacts
+*.log
+*.pot
+*.mo
+*.pyc
+*.sqlite
+*.db
+db.sqlite3
+*.pid
+
+# IDE nonsense
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# test / coverage
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+nosetests.xml
+coverage.xml
+
+# THE CURSED EXCEL EXPORTS
+# DO NOT COMMIT THESE. I mean it. Diego you know what you did.
+# voir #441 pour le contexte complet (c'est mauvais)
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+exports/raw/
+data/imports/legacy_spreadsheet_*.csv
+*_FINAL.csv
+*_FINAL_v2.csv
+*_FINAL_ACTUALLY_FINAL.csv
+
+# inspection report dumps (contain PII maybe? haven't checked, blocked since March 14)
+reports/tmp/
+inspection_cache/
+*.inspection.bak
+
+# migrations that got regenerated 4 times and we still don't know why
+# пока не трогай это
+# migrations/0008_*.py
+
+# frontend
+.next/
+.nuxt/
+.cache/
+public/static/bundles/
+
+# docker leftovers
+docker-compose.override.yml
+
+# misc junk
+*.bak
+*.orig
+scratch/
+tmp/
+TODO_delete_this_folder/
